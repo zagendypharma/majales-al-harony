@@ -1,0 +1,84 @@
+/* تصميم ٥ — تراث: رملي وكحلي ونحاسي، أقواس وأبواب، زخرفة ظاهرة */
+
+:root, html[data-theme="light"] {
+  --bg: #F0E4CB;
+  --bg-2: linear-gradient(180deg, #F6ECD6, #EFE2C6);
+  --surface: #FBF4E4;
+  --surface-2: #E7D8B8;
+  --ink: #23262E;
+  --ink-2: #4A4F5C;
+  --muted: #7E7461;
+  --primary: #1C2C4C;
+  --primary-2: #142038;
+  --on-primary: #F6ECD6;
+  --accent: #A85A34;
+  --accent-2: #C98F5E;
+  --line: rgba(28, 44, 76, 0.16);
+  --line-2: rgba(168, 90, 52, 0.4);
+  --header-bg: rgba(246, 236, 214, 0.9);
+  --shadow-1: 0 3px 0 -1px rgba(28, 44, 76, 0.08);
+  --shadow-2: 0 22px 44px -32px rgba(28, 44, 76, 0.6);
+  --radius: 18px;
+  --radius-lg: 22px;
+  --radius-sm: 12px;
+  --font-display: "Amiri Quran", serif;
+  --font-quran: "Amiri Quran", serif;
+  --title-size: clamp(2.8rem, 7vw, 4.6rem);
+  --pattern-opacity: 0.10;
+}
+
+html[data-theme="dark"] {
+  --bg: #12161F;
+  --bg-2: linear-gradient(180deg, #171D28, #12161F);
+  --surface: #1A212D;
+  --surface-2: #212A38;
+  --ink: #F3E9D6;
+  --ink-2: #D2C9B8;
+  --muted: #9B9384;
+  --primary: #E3B98C;
+  --primary-2: #F0D2AE;
+  --on-primary: #17202E;
+  --accent: #D08A5A;
+  --accent-2: #6E4A32;
+  --line: rgba(227, 185, 140, 0.18);
+  --line-2: rgba(208, 138, 90, 0.4);
+  --header-bg: rgba(18, 22, 31, 0.9);
+  --pattern-opacity: 0.12;
+}
+
+.hero { background-image: radial-gradient(80% 70% at 50% -10%, rgba(201, 143, 94, 0.2), transparent 62%); }
+
+.site-title { letter-spacing: 0; line-height: 1.45; }
+.kicker { letter-spacing: 0.2em; color: var(--primary); }
+.verse-text { color: var(--primary-2); }
+
+/* أقواس: بطاقات الآيات كأبواب */
+.verses-pair .verse {
+  border-radius: 170px 170px 14px 14px;
+  padding: 46px 30px 30px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 5px var(--line-2);
+}
+.verses-pair .verse-text { font-size: clamp(1.1rem, 1.8vw, 1.38rem); }
+
+.card { border-radius: 110px 110px 16px 16px; padding: 36px 22px 22px; text-align: center; align-items: center; border-color: var(--line-2); }
+.card-icon { border-radius: 50%; background: var(--surface-2); }
+.card p { max-width: 30ch; }
+.card-meta { color: var(--accent); }
+
+.media-card { border-radius: 16px; border-color: var(--line-2); }
+.media-cover--audio { background: linear-gradient(160deg, #1C2C4C, #142038 70%); }
+
+.btn { border-radius: 8px; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary:hover { background: var(--primary-2); }
+.btn-ghost { border-color: var(--accent); color: var(--accent); }
+
+.brand-mark { border-radius: 50%; background: var(--surface-2); color: var(--accent); }
+
+.about-quote { border: 1px solid var(--line-2); border-radius: 170px 170px 14px 14px; padding: 46px 30px 30px; }
+.about-quote p { color: var(--primary-2); }
+
+.trust { background: var(--surface-2); border-block: 1px solid var(--line-2); }
+.site-footer { background: #142038; }
