@@ -55,3 +55,11 @@ html[data-theme="dark"] .hero { background-image: radial-gradient(90% 70% at 50%
 html[data-theme="dark"] .site-title { text-shadow: none; }
 
 .page-hero { background-image: radial-gradient(80% 120% at 100% 0%, rgba(180, 135, 58, 0.1), transparent 60%); }
+
+/* verse line spacing: tashkeel never touches the next line */
+.verse-text,
+.verse--lead .verse-text { line-height: 2.9; }
+.verses-pair .verse-text { line-height: 3.2; padding-block: 0.2em; }
+@media (max-width: 720px) {
+  .verses-pair .verse-text { line-height: 3.3; }
+}
