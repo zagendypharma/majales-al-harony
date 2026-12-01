@@ -113,3 +113,11 @@ html[data-theme="dark"] {
 .footer-links h3 { color: rgba(237, 243, 242, 0.5); }
 .footer-links a { color: rgba(237, 243, 242, 0.85); }
 .footer-links a:hover, .footer-links .icon { color: #8AE3D6; }
+
+/* verse line spacing: tashkeel never touches the next line */
+.verse-text,
+.verse--lead .verse-text { line-height: 2.9; }
+.verses-pair .verse-text { line-height: 3.2; padding-block: 0.2em; }
+@media (max-width: 720px) {
+  .verses-pair .verse-text { line-height: 3.3; }
+}
