@@ -82,3 +82,11 @@ html[data-theme="dark"] {
 
 .trust { background: var(--surface-2); border-block: 1px solid var(--line-2); }
 .site-footer { background: #142038; }
+
+/* verse line spacing: tashkeel never touches the next line */
+.verse-text,
+.verse--lead .verse-text { line-height: 2.9; }
+.verses-pair .verse-text { line-height: 3.2; padding-block: 0.2em; }
+@media (max-width: 720px) {
+  .verses-pair .verse-text { line-height: 3.3; }
+}
