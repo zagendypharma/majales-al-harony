@@ -1,0 +1,115 @@
+/* تصميم ٤ — حديث: أبيض نقي، أخضر مزرق، خط بلا زخرفة، مساحات واسعة */
+
+:root, html[data-theme="light"] {
+  --bg: #FFFFFF;
+  --bg-2: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F5F7F7;
+  --ink: #0E1417;
+  --ink-2: #43514F;
+  --muted: #6C7B78;
+  --primary: #0F766E;
+  --primary-2: #0B4F49;
+  --on-primary: #FFFFFF;
+  --accent: #0F766E;
+  --accent-2: #BFE0DC;
+  --line: #E4E9E8;
+  --line-2: #CFDCDA;
+  --header-bg: rgba(255, 255, 255, 0.9);
+  --shadow-1: none;
+  --shadow-2: none;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-sm: 10px;
+  --font-display: "IBM Plex Sans Arabic", sans-serif;
+  --font-quran: "Amiri Quran", serif;
+  --title-size: clamp(2.3rem, 5.4vw, 3.6rem);
+  --pattern-opacity: 0;
+  --hero-pad: 64px 0 56px;
+}
+
+html[data-theme="dark"] {
+  --bg: #0D1214;
+  --bg-2: #0D1214;
+  --surface: #121A1C;
+  --surface-2: #16211F;
+  --ink: #EDF3F2;
+  --ink-2: #B8C6C3;
+  --muted: #8A9A97;
+  --primary: #5FCFC0;
+  --primary-2: #8AE3D6;
+  --on-primary: #04211E;
+  --accent: #5FCFC0;
+  --accent-2: #23504A;
+  --line: #22302E;
+  --line-2: #2E4441;
+  --header-bg: rgba(13, 18, 20, 0.9);
+}
+
+.site-header { border-bottom: 1px solid var(--line); }
+.nav { font-size: 0.92rem; color: var(--ink-2); }
+.nav a::after { height: 2px; background: var(--primary); }
+
+.brand-mark { border-radius: 10px; background: var(--surface-2); border-color: var(--line); color: var(--primary); }
+.brand-name { font-family: var(--font-display); font-weight: 600; font-size: 1.18rem; }
+.brand-sub { font-size: 0.74rem; }
+
+/* الآيات كشريط علوي بسيط بلا صناديق */
+.hero-inner { align-items: flex-start; text-align: right; }
+.verse--lead { width: 100%; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+.verse--lead .verse-text { font-size: clamp(1.35rem, 2.6vw, 1.95rem); color: var(--ink); line-height: 2; }
+.verse--lead .verse-ref { margin-top: 6px; }
+
+.title-block { margin: 34px 0 30px; }
+.kicker { color: var(--primary); letter-spacing: 0.14em; font-size: 0.76rem; }
+.site-title { font-family: var(--font-display); font-weight: 600; color: var(--ink); line-height: 1.2; }
+.site-subtitle { color: var(--muted); font-size: 1.05rem; margin-top: 8px; }
+.ornament { display: none; }
+
+.verses-pair { grid-template-columns: 1fr 1fr; gap: 40px; max-width: none; }
+.verses-pair .verse {
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  align-items: flex-start;
+  text-align: right;
+}
+.verses-pair .verse-text { color: var(--ink-2); font-size: clamp(1.05rem, 1.7vw, 1.28rem); line-height: 2; }
+.verses-pair .verse-ref { color: var(--primary); }
+
+.hero-actions { justify-content: flex-start; margin-top: 34px; }
+.btn { border-radius: 10px; padding: 12px 22px; font-size: 0.94rem; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary:hover { background: var(--primary-2); transform: none; }
+.btn-ghost { border-color: var(--line-2); color: var(--ink); }
+.btn-ghost:hover { background: var(--surface-2); transform: none; }
+
+.section-head h2 { font-family: var(--font-display); font-weight: 600; color: var(--ink); font-size: clamp(1.5rem, 2.6vw, 1.95rem); }
+.section-head p { color: var(--muted); }
+
+.card, .media-card, .item { border: 1px solid var(--line); box-shadow: none; }
+.card:hover, .media-card:hover { transform: none; border-color: var(--line-2); }
+.card::before { display: none; }
+.card h3, .media-body h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; }
+.card-icon { background: transparent; border-color: var(--line); color: var(--primary); border-radius: 10px; }
+.card-meta { color: var(--primary); }
+
+.media-cover--audio { background: var(--surface-2); color: var(--primary); }
+.media-cover--audio::after { display: none; }
+.cover-badge { background: var(--surface); color: var(--ink-2); border-color: var(--line); }
+
+.trust { background: var(--surface-2); border-block: 1px solid var(--line); }
+.trust-item > .icon { border-color: var(--line-2); color: var(--primary); }
+.trust-item h3 { font-weight: 600; font-size: 0.95rem; }
+
+.about-text h2 { font-family: var(--font-display); font-weight: 600; color: var(--ink); }
+.about-quote { background: var(--surface-2); border: 1px solid var(--line); }
+.about-quote p { color: var(--ink); }
+.about-quote span { color: var(--primary); }
+
+.site-footer { background: #0B1214; }
+.footer-links h3 { color: rgba(237, 243, 242, 0.5); }
+.footer-links a { color: rgba(237, 243, 242, 0.85); }
+.footer-links a:hover, .footer-links .icon { color: #8AE3D6; }
