@@ -42,3 +42,27 @@
     });
   }
 })();
+
+(function () {
+  var wrap = document.getElementById('designSwitch');
+  if (!wrap) return;
+  var btn = document.getElementById('designBtn');
+  var menu = document.getElementById('designMenu');
+  var cur = document.documentElement.getAttribute('data-design') || '2';
+  menu.querySelectorAll('button').forEach(function (b) {
+    if (b.getAttribute('data-design') === cur) b.setAttribute('aria-current', 'true');
+    b.addEventListener('click', function () {
+      try { localStorage.setItem('harouni-design', b.getAttribute('data-design')); } catch (e) {}
+      location.reload();
+    });
+  });
+  function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
