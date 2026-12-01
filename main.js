@@ -16,7 +16,23 @@
 
   if (toggle) {
     toggle.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      var design = root.getAttribute('data-design') || '2';
+      var dark = root.getAttribute('data-theme') === 'dark';
+      try {
+        if (design === '2' && dark) {
+          localStorage.setItem('harouni-design', '1');
+          localStorage.setItem('harouni-theme', 'light');
+          location.reload();
+          return;
+        }
+        if (design === '1' && !dark) {
+          localStorage.setItem('harouni-design', '2');
+          localStorage.setItem('harouni-theme', 'dark');
+          location.reload();
+          return;
+        }
+      } catch (e) {}
+      var next = dark ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('harouni-theme', next); } catch (e) {}
       syncToggle();
@@ -52,7 +68,7 @@
   menu.querySelectorAll('button').forEach(function (b) {
     if (b.getAttribute('data-design') === cur) b.setAttribute('aria-current', 'true');
     b.addEventListener('click', function () {
-      try { localStorage.setItem('harouni-design', b.getAttribute('data-design')); } catch (e) {}
+      try { var nd = b.getAttribute('data-design'); localStorage.setItem('harouni-design', nd); localStorage.setItem('harouni-theme', nd === '2' ? 'dark' : 'light'); } catch (e) {}
       location.reload();
     });
   });
