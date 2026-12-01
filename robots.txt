@@ -1,10 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /designs.html
-Disallow: /d1.html
-Disallow: /d2.html
-Disallow: /d3.html
-Disallow: /d4.html
-Disallow: /d5.html
 
 Sitemap: https://zagendypharma.github.io/majales-al-harony/sitemap.xml
