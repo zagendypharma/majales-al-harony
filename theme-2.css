@@ -1,0 +1,96 @@
+/* تصميم ٢ — ليل ونجم: خلفية ليلية افتراضية، ذهب على فحمي، خط مصحفي كبير */
+
+:root, html[data-theme="dark"] {
+  --bg: #070C0A;
+  --bg-2: linear-gradient(180deg, #0A120F, #070C0A 70%);
+  --surface: #0E1613;
+  --surface-2: #121E19;
+  --ink: #F2EDE0;
+  --ink-2: #C9C3B4;
+  --muted: #8B9186;
+  --primary: #D9BE86;
+  --primary-2: #EBD7A8;
+  --on-primary: #10130F;
+  --accent: #C9A86A;
+  --accent-2: #6B5836;
+  --line: rgba(201, 168, 106, 0.16);
+  --line-2: rgba(201, 168, 106, 0.38);
+  --header-bg: rgba(7, 12, 10, 0.82);
+  --shadow-1: none;
+  --shadow-2: 0 30px 60px -40px rgba(0, 0, 0, 0.9);
+  --radius: 8px;
+  --radius-lg: 10px;
+  --radius-sm: 8px;
+  --font-display: "Aref Ruqaa", serif;
+  --font-quran: "Amiri Quran", serif;
+  --title-size: clamp(3.1rem, 8.4vw, 5.6rem);
+  --pattern-opacity: 0.10;
+}
+
+html[data-theme="light"] {
+  --bg: #F6F1E6;
+  --bg-2: linear-gradient(180deg, #FBF7EE, #F6F1E6);
+  --surface: #FFFCF6;
+  --surface-2: #F0E8D6;
+  --ink: #1B211D;
+  --ink-2: #465049;
+  --muted: #7C877F;
+  --primary: #7A5B22;
+  --primary-2: #4A3816;
+  --on-primary: #FBF7EC;
+  --accent: #A98544;
+  --accent-2: #D8C294;
+  --line: rgba(122, 91, 34, 0.16);
+  --line-2: rgba(169, 133, 68, 0.36);
+  --header-bg: rgba(246, 241, 230, 0.9);
+  --shadow-1: 0 2px 6px -3px rgba(40, 32, 16, 0.16);
+  --shadow-2: 0 18px 40px -28px rgba(40, 32, 16, 0.5);
+  --pattern-opacity: 0.05;
+}
+
+.hero {
+  background-image:
+    radial-gradient(70% 60% at 50% 0%, rgba(201, 168, 106, 0.16), transparent 65%),
+    radial-gradient(60% 50% at 12% 100%, rgba(201, 168, 106, 0.07), transparent 70%);
+}
+html[data-theme="light"] .hero { background-image: radial-gradient(70% 60% at 50% 0%, rgba(169, 133, 68, 0.14), transparent 65%); }
+
+.site-header { border-bottom-color: rgba(201, 168, 106, 0.12); }
+
+.site-title { letter-spacing: 0; line-height: 1.4; }
+
+.verse-text { line-height: 2.3; }
+.verse--lead .verse-text { font-size: clamp(1.75rem, 3.6vw, 2.7rem); color: var(--primary-2); }
+
+.verses-pair .verse {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  position: relative;
+}
+.verses-pair .verse::before,
+.verses-pair .verse::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--accent-2);
+}
+.verses-pair .verse::before { top: 8px; inset-inline-start: 8px; border-width: 1px 0 0 1px; }
+.verses-pair .verse::after { bottom: 8px; inset-inline-end: 8px; border-width: 0 1px 1px 0; }
+
+.card, .media-card, .item { background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent), var(--surface); }
+html[data-theme="light"] .card, html[data-theme="light"] .media-card, html[data-theme="light"] .item { background: var(--surface); }
+
+.card::before { background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+
+.btn-primary { background: var(--accent); color: #10130F; }
+.btn-primary:hover { background: var(--primary-2); }
+
+.brand-mark { border-radius: 50%; }
+
+.trust { background: rgba(201, 168, 106, 0.05); }
+html[data-theme="light"] .trust { background: var(--surface-2); }
+
+.site-footer { background: #050907; border-top: 1px solid var(--line); }
+html[data-theme="light"] .site-footer { background: #1B211D; }
