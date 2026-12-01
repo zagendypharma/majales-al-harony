@@ -716,3 +716,20 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
   html { scroll-behavior: auto; }
   * { transition-duration: 0.01ms !important; }
 }
+
+/* style switcher */
+.design-switch { position: relative; }
+.design-menu {
+  position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 60;
+  margin: 0; padding: 6px; list-style: none; min-width: 190px;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line-2); border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.28);
+}
+.design-menu[hidden] { display: none; }
+.design-menu button {
+  width: 100%; text-align: right; background: none; border: 0; color: inherit;
+  font: inherit; padding: 10px 12px; border-radius: 8px; cursor: pointer;
+}
+.design-menu button:hover, .design-menu button:focus-visible { background: var(--surface-2); outline: none; }
+.design-menu button[aria-current="true"] { color: var(--primary); font-weight: 700; }
